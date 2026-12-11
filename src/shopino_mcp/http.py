@@ -1,9 +1,8 @@
 """Shared async HTTP client for the Shopino API.
 
 Shopino serves one REST API from two hosts with the same `/api/v1/app/...` paths: the Go backend
-(`api-go.shopino.app`: search, product lists, product page, shops, sliders, landings) and the Django
-backend (`api.shopino.app`: curated listings, similar shops, blog, courier cities). Each path lives on
-exactly one host; the other answers 404. Every tool goes through `api`. `_send` caps concurrency,
+(`api-go.shopino.app`: search, products, shops, curated listings, landings, courier cities) and the Django
+backend (`api.shopino.app`: blog). Each active path lives on one host. Every tool goes through `api`. `_send` caps concurrency,
 retries (jittered backoff) when the server drops the connection, times out, answers 429/5xx or 200 with
 an empty body, and turns HTTP failures into `ToolError` messages the model can act on.
 """
