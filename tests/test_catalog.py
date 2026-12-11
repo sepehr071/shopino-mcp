@@ -136,12 +136,12 @@ async def test_sh_browse_tag(client, api):
     assert out["next_cursor"] == "offset=16" and api.params() == {"sort": "price"}
 
 
-async def test_sh_browse_listing_on_django_host(client, api):
+async def test_sh_browse_listing_on_go_host(client, api):
     api[f"{APP}/product-listings/پیراهن-مردانه/products/"] = fixture("listing.json")
     out = (await client.call_tool("sh_browse", {"listing": "پیراهن-مردانه", "limit": 4})).structured_content
     assert out["products"][0]["promo"] == "1 میلیون تخفیف با کد: benix7"
     assert all(p["image"].startswith("https://") for p in out["products"])
-    assert api.hosts() == ["api.shopino.app"] and api.params() == {"in_stock": "true", "limit": "4"}
+    assert api.hosts() == ["api-go.shopino.app"] and api.params() == {"in_stock": "true", "limit": "4"}
     assert out["next_cursor"] == "offset=4"
 
 
@@ -171,7 +171,7 @@ async def test_sh_filters(client, api):
     assert out["size_systems"]["standard"]["sizes"][:4] == ["2XS", "XS", "S", "M"]
     assert out["size_systems"]["shoe"]["sizes"][0] == "30" and out["size_systems"]["shoe"]["sizes"][-1] == "47"
     assert out["courier_cities"][0] == "تهران" and "biggest_discount" in out["sorts"]
-    assert api.hosts() == ["api-go.shopino.app", "api.shopino.app"]
+    assert api.hosts() == ["api-go.shopino.app", "api-go.shopino.app"]
 
 
 async def test_sh_filters_unknown_category(client, api):

@@ -224,7 +224,7 @@ async def sh_browse(
             data = await api(f"{APP}/product-tags/{tag}/products/", params)
         else:  # no `off` filter: discounts are filtered below
             params = {"sort": SORTS[sort], "in_stock": _flag(in_stock_only), "limit": limit, **_cursor_params(cursor)}
-            data = await api(f"{APP}/product-listings/{listing}/products/", params, django=True)
+            data = await api(f"{APP}/product-listings/{listing}/products/", params)
         items = _items(data.get("results"))
         kept = [i for i in items if (i["in_stock"] or not in_stock_only) and (i["discount_pct"] or not discounted_only)]
         return {"next_cursor": _next_cursor(data.get("next")) if items else None, "products": kept}
@@ -261,9 +261,7 @@ async def sh_filters(
 
     Use before filtering by size or city.
     """
-    info, cities = await asyncio.gather(
-        cached_api(f"{APP}/initial-info/"), cached_api(f"{APP}/cities-list/", django=True)
-    )
+    info, cities = await asyncio.gather(cached_api(f"{APP}/initial-info/"), cached_api(f"{APP}/cities-list/"))
     out: dict[str, Any] = {}
     if category_id is not None:
         tree = _categories(info)
